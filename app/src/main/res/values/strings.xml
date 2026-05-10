@@ -1,3 +1,11 @@
 <resources>
     <string name="app_name">Asessment2</string>
+    <string name="tambah_wishlist">Tambah Wishlist</string>
+    <string name="ubah_wishlist">Ubah Wishlist</string>
+    <string name="hapus_wishlist">Hapus Wishlist</string>
+    <string name="konfirmasi_hapus">Apakah Anda yakin ingin menghapus barang ini?</string>
+    <string name="batal">Batal</string>
+    <string name="simpan">Simpan</string>
+    <string name="kembali">Kembali</string>
 </resources>
+

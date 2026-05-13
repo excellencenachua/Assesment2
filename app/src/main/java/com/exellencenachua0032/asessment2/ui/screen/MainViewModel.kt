@@ -1,4 +1,4 @@
-package com.exellencenachua0032.asessment2.ui.screen
+package com.exellencenachua0032.asessment2.screen
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -13,3 +13,4 @@ class MainViewModel(private val dao: WishlistDao) : ViewModel() {
         initialValue = emptyList()
     )
 }
+

@@ -1,6 +1,7 @@
 package com.exellencenachua0032.asessment2.screen
 
 import android.widget.Toast
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -41,7 +42,7 @@ import kotlinx.coroutines.runBlocking
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DetailScreen(navController: NavHostController, id: Long? = null) {
+fun DetailScreen(navController: NavHostController, id: Long?) {
     val context = LocalContext.current
     val factory = ViewModelFactory(context)
     val viewModel: DetailViewModel = viewModel(factory = factory)
@@ -50,7 +51,6 @@ fun DetailScreen(navController: NavHostController, id: Long? = null) {
     var harga by remember { mutableStateOf("") }
     var catatan by remember { mutableStateOf("") }
     var showDeleteDialog by remember { mutableStateOf(false) }
-
 
     LaunchedEffect(id) {
         if (id != null) {
@@ -67,9 +67,7 @@ fun DetailScreen(navController: NavHostController, id: Long? = null) {
         topBar = {
             TopAppBar(
                 title = {
-                    Text(
-                        if (id == null) "Tambah Wishlist" else "Ubah Wishlist"
-                    )
+                    Text(if (id == null) "Tambah Wishlist" else "Ubah Wishlist")
                 },
                 navigationIcon = {
                     IconButton(onClick = { navController.popBackStack() }) {
@@ -79,42 +77,24 @@ fun DetailScreen(navController: NavHostController, id: Long? = null) {
                 actions = {
                     IconButton(onClick = {
                         if (id == null) {
-
                             if (namaBarang.isBlank() || harga.isBlank()) {
-                                Toast.makeText(
-                                    context,
-                                    "Nama barang dan harga tidak boleh kosong",
-                                    Toast.LENGTH_SHORT
-                                ).show()
+                                Toast.makeText(context, "Nama barang dan harga tidak boleh kosong", Toast.LENGTH_SHORT).show()
                             } else {
                                 val hargaLong = harga.toLongOrNull()
                                 if (hargaLong == null || hargaLong <= 0) {
-                                    Toast.makeText(
-                                        context,
-                                        "Harga harus berupa angka positif",
-                                        Toast.LENGTH_SHORT
-                                    ).show()
+                                    Toast.makeText(context, "Harga harus berupa angka positif", Toast.LENGTH_SHORT).show()
                                 } else {
                                     viewModel.insert(namaBarang, hargaLong, catatan)
                                     navController.popBackStack()
                                 }
                             }
                         } else {
-
                             if (namaBarang.isBlank() || harga.isBlank()) {
-                                Toast.makeText(
-                                    context,
-                                    "Nama barang dan harga tidak boleh kosong",
-                                    Toast.LENGTH_SHORT
-                                ).show()
+                                Toast.makeText(context, "Nama barang dan harga tidak boleh kosong", Toast.LENGTH_SHORT).show()
                             } else {
                                 val hargaLong = harga.toLongOrNull()
                                 if (hargaLong == null || hargaLong <= 0) {
-                                    Toast.makeText(
-                                        context,
-                                        "Harga harus berupa angka positif",
-                                        Toast.LENGTH_SHORT
-                                    ).show()
+                                    Toast.makeText(context, "Harga harus berupa angka positif", Toast.LENGTH_SHORT).show()
                                 } else {
                                     viewModel.update(id, namaBarang, hargaLong, catatan)
                                     navController.popBackStack()
@@ -140,7 +120,7 @@ fun DetailScreen(navController: NavHostController, id: Long? = null) {
                 .padding(paddingValues)
                 .padding(16.dp)
                 .verticalScroll(rememberScrollState()),
-            verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(16.dp)
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             OutlinedTextField(
                 value = namaBarang,

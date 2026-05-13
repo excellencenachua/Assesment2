@@ -7,5 +7,10 @@
     <string name="batal">Batal</string>
     <string name="simpan">Simpan</string>
     <string name="kembali">Kembali</string>
+    <string name="pengaturan">Pengaturan</string>
+    <string name="tema">Tema</string>
+    <string name="tema_terang">Terang</string>
+    <string name="tema_gelap">Gelap</string>
+    <string name="tema_sistem">Ikuti Sistem</string>
 </resources>
 

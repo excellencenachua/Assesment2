@@ -4,8 +4,9 @@ import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.exellencenachua0032.asessment2.database.WishlistDb
+import com.exellencenachua0032.asessment2.screen.MainViewModel
 import com.exellencenachua0032.asessment2.ui.screen.DetailViewModel
-import com.exellencenachua0032.asessment2.ui.screen.MainViewModel
+
 
 class ViewModelFactory(private val context: Context) : ViewModelProvider.Factory {
     @Suppress("unchecked_cast")

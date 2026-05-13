@@ -1,6 +1,5 @@
 package com.exellencenachua0032.asessment2.screen
 
-import android.content.Context
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -16,6 +15,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.List
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
@@ -43,7 +43,6 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import com.exellencenachua0032.asessment2.model.WishlistItem
 import com.exellencenachua0032.asessment2.navigation.Screen
-import com.exellencenachua0032.asessment2.ui.screen.MainViewModel
 import com.exellencenachua0032.asessment2.util.SettingsDataStore
 import com.exellencenachua0032.asessment2.util.ViewModelFactory
 import kotlinx.coroutines.runBlocking
@@ -70,6 +69,12 @@ fun MainScreen(navController: NavHostController) {
             TopAppBar(
                 title = { Text("My Wishlist") },
                 actions = {
+                    IconButton(onClick = {
+                        navController.navigate(Screen.Settings.route)
+                    }) {
+                        Icon(Icons.Default.Settings, contentDescription = "Pengaturan")
+                    }
+
                     IconButton(onClick = {
                         isListLayout = !isListLayout
                         runBlocking {
@@ -110,7 +115,7 @@ fun ScreenContent(
     wishlist: List<WishlistItem>,
     modifier: Modifier,
     navController: NavHostController,
-    context: Context
+    context: android.content.Context
 ) {
     if (wishlist.isEmpty()) {
         Column(

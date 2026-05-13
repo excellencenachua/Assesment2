@@ -8,4 +8,5 @@ sealed class Screen(val route: String) {
     data object FormUbah : Screen("detailScreen/{$KEY_ID_WISHLIST}") {
         fun withId(id: Long): String = "detailScreen/$id"
     }
+    data object Settings : Screen("settingsScreen")
 }
